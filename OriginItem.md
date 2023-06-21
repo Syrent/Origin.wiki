@@ -12,7 +12,7 @@ To use the OriginItem class, follow these steps:
 1. Create an instance of OriginItem by providing the item stack and optional data:
 
 ```java
-OriginItem<T> originItem = new OriginItem<>(itemStack, data);
+OriginItem<ExampleShopItem> originItem = new OriginItem<>(itemStack, data);
 ```
 itemStack: The item stack representing the custom item.
 data: Additional data associated with the item (optional).
@@ -33,8 +33,9 @@ Consumer<ItemStack> itemConsumer = itemStack -> {
     // Handle item use
 };
 
-BiConsumer<ItemStack, T> itemDataConsumer = (itemStack, itemData) -> {
+BiConsumer<ItemStack, ExampleShopItem> itemDataConsumer = (itemStack, itemData) -> {
     // Handle item use with additional data
+    Bukkit.broadcast(Component.text("The price of " + itemStack.getType() + " is: " + itemData.price));
 };
 ```
 4. Listen for the item use events by registering the OriginItem as a listener:
@@ -46,6 +47,6 @@ Origin.registerListener(originItem);
 
 ```java
 ItemStack itemStack = new ItemStack(Material.DIAMOND);
-OriginItem<T> originItem = itemStack.toOriginItem();
-By following these steps, you can create and customize OriginItem instances to add custom behavior to your items in the Origin plugin.
+OriginItem<ExampleShopItem> originItem = itemStack.toOriginItem();
 ```
+By following these steps, you can create and customize OriginItem instances to add custom behavior to your items in the Origin plugin.
