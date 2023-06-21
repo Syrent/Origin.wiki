@@ -1,1 +1,1 @@
-Welcome to the Origin wiki!
+# DO NOT FORGET TO CHANGE PLUGIN TYPE TO `OriginPlugin` INSTEAD OF `JavaPlugin` IN YOUR MAIN CLASS
