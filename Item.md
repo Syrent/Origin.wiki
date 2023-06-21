@@ -12,19 +12,22 @@ To use the OriginItem class, follow these steps:
 1. Create an instance of OriginItem by providing the item stack and optional data:
 
 ```java
-OriginItem<ExampleShopItem> originItem = new OriginItem<>(itemStack, data);
+Item<ExampleShopItem> item = new Item<>(itemStack, data);
+```
+```java
+SimpleItem item = new Item(itemStack);
 ```
 itemStack: The item stack representing the custom item.
 data: Additional data associated with the item (optional).
 2. Register consumer functions to handle item use events using the onUse method:
 
 ```java
-originItem.onUse(itemConsumer -> {
+item.onUse(itemConsumer -> {
      Bukkit.broadcast(Component.text("The item type is: " + itemStack.getType()));
 });
-originItem.onUse((item, itemData) -> {
+item.onUse((item, itemData) -> {
     // Handle item use with additional data
-    Bukkit.broadcast(Component.text("The price of " + itemStack.getType() + " is: " + itemData.price));
+    Bukkit.broadcast(Component.text("The price of " + itemStack.getType() + " is: " + itemData.data));
 });
 ```
 itemConsumer: A consumer function that accepts the item stack as a parameter.
