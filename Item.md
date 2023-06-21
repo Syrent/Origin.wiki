@@ -1,15 +1,15 @@
-# OriginItem Class
-The OriginItem class represents a custom item in the Origin plugin. It allows you to define behavior for when the item is used by a player. The class provides flexibility by allowing you to associate additional data with the item, which can be accessed during item use events.
+# Item Class
+The Item class represents a custom item in the Origin plugin. It allows you to define behavior for when the item is used by a player. The class provides flexibility by allowing you to associate additional data with the item, which can be accessed during item use events.
 
 ## Key Features
 - Register event listeners automatically upon initialization.
 - Set consumer functions to handle item use events.
 - Support for associating additional data with items.
-- Conversion of ItemStack to OriginItem for convenience.
+- Conversion of ItemStack to Item for convenience.
 ## Usage
-To use the OriginItem class, follow these steps:
+To use the Item class, follow these steps:
 
-1. Create an instance of OriginItem by providing the item stack and optional data:
+1. Create an instance of Item by providing the item stack and optional data:
 
 ```java
 Item<ExampleShopItem> item = new Item<>(itemStack, data);
@@ -44,15 +44,20 @@ BiConsumer<ItemStack, ExampleShopItem> itemDataConsumer = (itemStack, itemData) 
     Bukkit.broadcast(Component.text("The price of " + itemStack.getType() + " is: " + itemData.price));
 };
 ```
-4. Listen for the item use events by registering the OriginItem as a listener:
+4. Listen for the item use events by registering the Item as a listener:
 
 ```java
-Origin.registerListener(originItem);
+Origin.registerListener(item);
 ```
-5. Optionally, convert an existing ItemStack to an OriginItem using the extension function toOriginItem:
+5. Optionally, convert an existing ItemStack to an Item using the extension function toOriginItem:
 
 ```java
 ItemStack itemStack = new ItemStack(Material.DIAMOND);
-OriginItem<ExampleShopItem> originItem = itemStack.toOriginItem();
+OriginItem<ExampleShopItem> item = itemStack.toOriginItem();
 ```
-By following these steps, you can create and customize OriginItem instances to add custom behavior to your items in the Origin plugin.
+
+```java
+ItemStack itemStack = new ItemStack(Material.DIAMOND);
+SimpleItem item = itemStack.toOriginItem();
+```
+By following these steps, you can create and customize Item instances to add custom behavior to your items in the Origin plugin.
