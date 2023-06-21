@@ -19,9 +19,12 @@ data: Additional data associated with the item (optional).
 2. Register consumer functions to handle item use events using the onUse method:
 
 ```java
-originItem.onUse(itemConsumer);
+originItem.onUse(itemConsumer -> {
+     Bukkit.broadcast(Component.text("The item type is: " + itemStack.getType()));
+});
 originItem.onUse((item, itemData) -> {
     // Handle item use with additional data
+    Bukkit.broadcast(Component.text("The price of " + itemStack.getType() + " is: " + itemData.price));
 });
 ```
 itemConsumer: A consumer function that accepts the item stack as a parameter.
@@ -30,7 +33,7 @@ itemConsumer: A consumer function that accepts the item stack as a parameter.
 
 ```java
 Consumer<ItemStack> itemConsumer = itemStack -> {
-    // Handle item use
+     Bukkit.broadcast(Component.text("The item type is: " + itemStack.getType()));
 };
 
 BiConsumer<ItemStack, ExampleShopItem> itemDataConsumer = (itemStack, itemData) -> {
