@@ -12,7 +12,7 @@ import ir.syrent.origin.paper.config.ConfigYaml;
 public class ConfigExample {
     public static void main(String[] args) {
         // Initialize ConfigYaml
-        Config config = Configs.fromYaml("config.yml");
+        Config config = ConfigYaml(File(OriginPlugin.getInstance().getDataFolder(), "config.yml"))
 
         // Use the Config methods
         String value = config.getString("path.to.value");
@@ -30,7 +30,7 @@ import ir.syrent.origin.paper.config.ConfigJson;
 public class ConfigExample {
     public static void main(String[] args) {
         // Initialize ConfigJson
-        Config config = Configs.fromJson("config.json");
+        Config config = ConfigJson(File(OriginPlugin.getInstance().getDataFolder(), "config.json"))
 
         // Use the Config methods
         String value = config.getString("path.to.value");
