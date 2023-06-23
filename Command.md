@@ -39,4 +39,4 @@ public class ExampleCommand extends Command {
 ```
 
 ## Additional Resources
-- [Cloud Wiki](https://github.com/Incendo/cloud/blob/master/docs/README.adoc#) - Documentation for the `cloud` framework used in the Minecraft API.
+- [Cloud Wiki](https://github.com/Incendo/cloud/blob/master/docs/README.adoc#) - Documentation for the `cloud` framework used in Origin API.
