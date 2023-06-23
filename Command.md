@@ -20,12 +20,15 @@ public class ExampleCommand extends Command {
                 .flag(CommandFlag.<ISender>builder("rainbow").withAliases("r"))
                 .handler((context) -> {
                     ISender sender = context.getSender();
+
                     if (!(sender instanceof Player)) {
                         return;
                     }
+
                     Player player = (Player) sender;
                     String argument = context.getOptional("bar");
                     boolean flag = context.flags().hasFlag("rainbow");
+
                     player.sendMessage(ComponentUtils.component((flag ? "<rainbow>" : "<green>") + "Hello, World! " + (argument.isPresent() ? "<gold>(with bar argument)" : "")));
                 });
 
