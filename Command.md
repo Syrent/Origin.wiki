@@ -14,10 +14,10 @@ public class ExampleCommand extends Command {
 
         Command barLiteral = this.addLiteral("bar", ArgumentDescription.of("Just a simple bar literal for foo command"), "barliteral", "baraliases")
                 .permission(this.getPermission("bar"))
-                .argument(StringArgument.<ISender>newBuilder("exampleargument").withSuggestionsProvider((context, command) -> {
+                .argument(StringArgument.<ISender>builder("exampleargument").withSuggestionsProvider((context, command) -> {
                     return List.of("argument1", "argument2", "argument3");
                 }))
-                .flag(CommandFlag.<ISender>builder("rainbow").withAliases("r"))
+                .flag(CommandFlag.builder("rainbow").withAliases("r"))
                 .handler((context) -> {
                     ISender sender = context.getSender();
 
